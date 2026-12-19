@@ -1,0 +1,23 @@
+{
+  "solution": {
+    "path": "Elsa.sln",
+    "projects": [
+      "src\\activities\\Elsa.Activities.Console\\Elsa.Activities.Console.csproj",
+      "src\\activities\\Elsa.Activities.File\\Elsa.Activities.File.csproj",
+      "src\\activities\\Elsa.Activities.Http\\Elsa.Activities.Http.csproj",
+      "src\\activities\\Elsa.Activities.Temporal.Common\\Elsa.Activities.Temporal.Common.csproj",
+      "src\\activities\\Elsa.Activities.Temporal.Quartz\\Elsa.Activities.Temporal.Quartz.csproj",
+      "src\\core\\Elsa.Abstractions\\Elsa.Abstractions.csproj",
+      "src\\core\\Elsa.Core\\Elsa.Core.csproj",
+      "src\\core\\Elsa\\Elsa.csproj",
+      "src\\modules\\retention\\Elsa.Retention\\Elsa.Retention.csproj",
+      "src\\modules\\workflowtesting\\Elsa.WorkflowTesting.Api\\Elsa.WorkflowTesting.Api.csproj",
+      "src\\modules\\workflowtesting\\Elsa.WorkflowTesting\\Elsa.WorkflowTesting.csproj",
+      "src\\persistence\\Elsa.Persistence.MongoDb\\Elsa.Persistence.MongoDb.csproj",
+      "src\\scripting\\Elsa.Scripting.JavaScript\\Elsa.Scripting.JavaScript.csproj",
+      "src\\scripting\\Elsa.Scripting.Liquid\\Elsa.Scripting.Liquid.csproj",
+      "src\\server\\Elsa.Server.Api\\Elsa.Server.Api.csproj",
+      "src\\server\\Elsa.Server.Core\\Elsa.Server.Core.csproj"
+    ]
+  }
+}

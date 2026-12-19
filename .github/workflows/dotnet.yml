@@ -1,29 +1,56 @@
+# ACT Logimark's build of Elsa 2: the packages LogiFlow loads, all built from this branch
+# at one version and published to the ACT feed.
+#
+# Every package gets the same version, so the dependencies between them name versions that
+# exist. Elsa.Designer.Components.Web is not built here: it has no Elsa dependency and
+# needs a Node build, so it is taken from nuget.org.
+#
+# The packages are not signed. This repository is public, and the organisation's signing
+# variables and sign action are open to private repositories only.
+
 name: .NET
 
 on:
   push:
-    branches: [ mongodb-driver-3x ]
+    branches: [ act-2.x ]
 
 env:
   VERSION_PREFIX: "2.17"
-  PROJECT: src/persistence/Elsa.Persistence.MongoDb/Elsa.Persistence.MongoDb.csproj
+  SOLUTION: Elsa.Act.slnf
 
 jobs:
   build:
 
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
 
     steps:
     - uses: actions/checkout@v4
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: 9.0.x
+        dotnet-version: |
+          8.0.x
+          9.0.x
+          10.0.x
     - name: Restore
-      run: dotnet restore ${{ env.PROJECT }} --configfile Nuget.Config --verbosity n
+      run: dotnet restore ${{ env.SOLUTION }} --configfile Nuget.Config
     - name: Build
-      run: dotnet build ${{ env.PROJECT }} -c Release --no-restore -p:TargetFrameworks=net9.0
+      run: dotnet build ${{ env.SOLUTION }} -c Release --no-restore -p:Version=${{ env.VERSION_PREFIX }}.${{ github.run_number }}
     - name: Pack
-      run: dotnet pack ${{ env.PROJECT }} -c Release --no-build -p:TargetFrameworks=net9.0 -p:PackageVersion=${{ env.VERSION_PREFIX }}.${{ github.run_number }}
+      run: dotnet pack ${{ env.SOLUTION }} -c Release --no-build -o ${{ github.workspace }}/nupkg -p:Version=${{ env.VERSION_PREFIX }}.${{ github.run_number }}
+    - name: Check that all 16 packages are there
+      run: |
+        count=$(ls ${{ github.workspace }}/nupkg/*.${{ env.VERSION_PREFIX }}.${{ github.run_number }}.nupkg | wc -l)
+        echo "Packages: $count"
+        test "$count" -eq 16
+    # A re-run has the same run number, so packages that the first attempt pushed are skipped.
     - name: Push
-      run: dotnet nuget push **/*.nupkg --source "https://nuget.pkg.github.com/actlogimark/index.json" --api-key "${{ secrets.GITHUB_TOKEN }}"
+      run: |
+        set -e
+        for pkg in ${{ github.workspace }}/nupkg/*.nupkg; do
+          echo "Pushing $(basename "$pkg")"
+          dotnet nuget push "$pkg" --source "https://nuget.pkg.github.com/actlogimark/index.json" --api-key "${{ secrets.GITHUB_TOKEN }}" --skip-duplicate --no-symbols
+        done
