@@ -4,7 +4,6 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Threading;
 using System.Threading.Tasks;
-using AutoMapper;
 using Elsa.Models;
 using Elsa.Persistence.EntityFramework.Core.Extensions;
 using Elsa.Persistence.EntityFramework.Core.Services;
@@ -25,9 +24,8 @@ namespace Elsa.Persistence.EntityFramework.Core.Stores
 
         public EntityFrameworkWorkflowInstanceStore(
             IElsaContextFactory dbContextFactory,
-            IMapper mapper,
             IContentSerializer contentSerializer,
-            ILogger<EntityFrameworkWorkflowInstanceStore> logger) : base(dbContextFactory, mapper, logger)
+            ILogger<EntityFrameworkWorkflowInstanceStore> logger) : base(dbContextFactory, logger)
         {
             _contentSerializer = contentSerializer;
             _logger = logger;

@@ -9,6 +9,8 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <!-- Test only: the reference the new mappings are compared with (MappingParity). No package depends on it. -->
+    <PackageReference Include="AutoMapper" Version="12.0.0" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.3.2" />
     <PackageReference Include="Moq" Version="4.18.4" />
     <PackageReference Include="xunit" Version="2.9.3" />
@@ -25,6 +27,13 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\src\server\Elsa.Server.Api\Elsa.Server.Api.csproj" />
+    <ProjectReference Include="..\..\..\src\activities\Elsa.Activities.File\Elsa.Activities.File.csproj" />
+    <!-- For MappingParity: the stores and the index whose mappings are compared with the old profiles. -->
+    <ProjectReference Include="..\..\..\src\persistence\Elsa.Persistence.YesSql\Elsa.Persistence.YesSql.csproj" />
+    <ProjectReference Include="..\..\..\src\persistence\Elsa.Persistence.EntityFramework\Elsa.Persistence.EntityFramework.Core\Elsa.Persistence.EntityFramework.Core.csproj" />
+    <ProjectReference Include="..\..\..\src\activities\webhooks\Elsa.Webhooks.Persistence.YesSql\Elsa.Webhooks.Persistence.YesSql.csproj" />
+    <ProjectReference Include="..\..\..\src\modules\workflowsettings\Elsa.WorkflowSettings.Persistence.YesSql\Elsa.WorkflowSettings.Persistence.YesSql.csproj" />
+    <ProjectReference Include="..\..\..\src\indexing\Elsa.Indexing.Elasticsearch\Elsa.Indexing.Elasticsearch.csproj" />
   </ItemGroup>
 
 </Project>

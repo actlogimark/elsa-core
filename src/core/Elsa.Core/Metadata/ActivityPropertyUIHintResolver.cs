@@ -1,6 +1,5 @@
 ﻿using System.Collections;
 using System.Reflection;
-using AutoMapper.Internal;
 using Elsa.Attributes;
 using Elsa.Design;
 

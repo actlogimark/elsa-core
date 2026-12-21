@@ -6,7 +6,6 @@ using Elsa.Persistence.YesSql;
 using Elsa.Persistence.YesSql.Data;
 using Elsa.Runtime;
 using Elsa.Webhooks.Persistence.YesSql.Indexes;
-using Elsa.Webhooks.Persistence.YesSql.Mapping;
 using Elsa.Webhooks.Persistence.YesSql.Stores;
 using Microsoft.Extensions.DependencyInjection;
 using YesSql;
@@ -27,7 +26,6 @@ namespace Elsa.Webhooks.Persistence.YesSql.Extensions
                 .AddSingleton(sp => CreateStore(sp, configure))
                 .AddStartupTask<DatabaseInitializer>()
                 .AddDataMigration<Migrations>()
-                .AddAutoMapperProfile<AutoMapperProfile>()
                 .AddIndexProvider<WebhookDefinitionIndexProvider>();
 
             webhookOptions.UseWebhookDefinitionStore(sp => sp.GetRequiredService<YesSqlWebhookDefinitionStore>());

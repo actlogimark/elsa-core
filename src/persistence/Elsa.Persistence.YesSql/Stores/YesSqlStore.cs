@@ -5,9 +5,9 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Threading;
 using System.Threading.Tasks;
-using AutoMapper;
 using Elsa.Models;
 using Elsa.Persistence.Specifications;
+using Elsa.Persistence.YesSql.Mapping;
 using Elsa.Persistence.YesSql.Services;
 using Microsoft.Extensions.Logging;
 using Open.Linq.AsyncExtensions;
@@ -22,18 +22,16 @@ namespace Elsa.Persistence.YesSql.Stores
         private readonly SemaphoreSlim _semaphore = new(1);
         private readonly Stopwatch _stopwatch = new();
 
-        public YesSqlStore(ISessionProvider sessionProvider, IIdGenerator idGenerator, IMapper mapper, ILogger<YesSqlStore<T, TDocument>> logger, string collectionName)
+        public YesSqlStore(ISessionProvider sessionProvider, IIdGenerator idGenerator, ILogger<YesSqlStore<T, TDocument>> logger, string collectionName)
         {
             SessionProvider = sessionProvider;
             Logger = logger;
             IdGenerator = idGenerator;
-            Mapper = mapper;
             CollectionName = collectionName;
         }
-        
+
         protected ISessionProvider SessionProvider { get; }
         protected IIdGenerator IdGenerator { get; }
-        protected IMapper Mapper { get; }
         protected ILogger Logger { get; }
         protected string CollectionName { get; }
 
@@ -45,7 +43,7 @@ namespace Elsa.Persistence.YesSql.Stores
             {
                 await using var session = SessionProvider.CreateSession();
                 var existingDocument = await FindDocumentAsync(session, entity, cancellationToken);
-                var document = Mapper.Map(entity, existingDocument);
+                var document = Map(entity, existingDocument);
                 session.Save(document, CollectionName);
                 await session.SaveChangesAsync();
             }
@@ -60,14 +58,14 @@ namespace Elsa.Persistence.YesSql.Stores
         public async Task AddAsync(T entity, CancellationToken cancellationToken = default)
         {
             await using var session = SessionProvider.CreateSession();
-            var document = Mapper.Map<TDocument>(entity);
+            var document = Map(entity);
             session.Save(document, CollectionName);
             await session.SaveChangesAsync();
         }
 
         public async Task AddManyAsync(IEnumerable<T> entities, CancellationToken cancellationToken = default)
         {
-            var documents = entities.Select(x => Mapper.Map<TDocument>(x));
+            var documents = entities.Select(x => Map(x));
 
             await using var session = SessionProvider.CreateSession();
             
@@ -162,9 +160,10 @@ namespace Elsa.Persistence.YesSql.Stores
         }
         
         protected Expression<Func<TIndex, bool>> AutoMapSpecification<TIndex>(ISpecification<T> specification) where TIndex : class, IIndex => specification.ToExpression().ConvertType<T, TDocument>().ConvertType<TDocument, TIndex>();
-        protected TDocument Map(T source) => Mapper.Map<TDocument>(source);
-        protected T Map(TDocument source) => Mapper.Map<T>(source);
-        protected IEnumerable<T> Map(IEnumerable<TDocument> source) => Mapper.Map<IEnumerable<T>>(source);
+        protected TDocument Map(T source) => EntityMapping<T, TDocument>.ToDocument(source);
+        protected TDocument Map(T source, TDocument? existingDocument) => EntityMapping<T, TDocument>.ToDocument(source, existingDocument);
+        protected T Map(TDocument source) => EntityMapping<T, TDocument>.ToEntity(source);
+        protected IEnumerable<T> Map(IEnumerable<TDocument> source) => EntityMapping<T, TDocument>.ToEntities(source);
         protected IQuery<TDocument> Query(ISession session) => session.Query<TDocument>(CollectionName);
         protected IQuery<TDocument, TIndex> Query<TIndex>(ISession session, Expression<Func<TIndex, bool>> predicate) where TIndex : class, IIndex => session.Query<TDocument, TIndex>(predicate, CollectionName);
         protected IQuery<TDocument, TIndex> Query<TIndex>(ISession session) where TIndex : class, IIndex => session.Query<TDocument, TIndex>(CollectionName);

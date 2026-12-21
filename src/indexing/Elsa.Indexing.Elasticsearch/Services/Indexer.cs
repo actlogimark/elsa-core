@@ -1,9 +1,9 @@
 using System.Threading;
 using System.Threading.Tasks;
 
-using AutoMapper;
-
 using Elsa.Indexing.Models;
+
+using IsomerAce;
 
 namespace Elsa.Indexing.Services
 {
@@ -12,12 +12,12 @@ namespace Elsa.Indexing.Services
         where TElasticEntity : class, IElasticEntity
     {
         protected readonly ElasticsearchStore<TElasticEntity> elasticsearchStore;
-        protected readonly IMapper mapper;
 
-        public Indexer(ElasticsearchStore<TElasticEntity> elasticsearchStore, IMapper mapper)
+        static Indexer() => IndexMapping.EnsureConfigured();
+
+        public Indexer(ElasticsearchStore<TElasticEntity> elasticsearchStore)
         {
             this.elasticsearchStore = elasticsearchStore;
-            this.mapper = mapper;
         }
 
         public Task DeleteAsync(string id, CancellationToken cancellationToken)
@@ -27,7 +27,7 @@ namespace Elsa.Indexing.Services
 
         public Task IndexAsync(TEntity entity, CancellationToken cancellationToken)
         {
-            var model = mapper.Map<TElasticEntity>(entity);
+            var model = entity == null ? null! : Mapper<TElasticEntity>.Map(entity);
             return elasticsearchStore.SaveAsync(model, cancellationToken);
         }
     }

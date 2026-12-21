@@ -1,5 +1,4 @@
 using Elsa.Indexing.Models;
-using Elsa.Indexing.Profiles;
 using Elsa.Indexing.Services;
 using Elsa.Runtime;
 
@@ -36,7 +35,6 @@ namespace Elsa.Indexing.Extensions
 
                      return new ElasticsearchStore<ElasticWorkflowDefinition>(context, indexName);
                 })
-                .AddAutoMapperProfile<ElasticsearchProfile>()
                 .AddStartupTask<ElasticsearchInitializer>();
 
             return options;

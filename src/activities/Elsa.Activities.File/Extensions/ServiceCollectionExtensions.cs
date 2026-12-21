@@ -6,7 +6,6 @@ using Elsa.Activities.File.StartupTasks;
 using System;
 using Elsa.Activities.File.Consumers;
 using Elsa.Options;
-using Elsa.Activities.File.MapperProfiles;
 using Elsa.Events;
 
 // ReSharper disable once CheckNamespace
@@ -38,7 +37,6 @@ namespace Microsoft.Extensions.DependencyInjection
             builder.AddPubSubConsumer<RecreateFileSystemWatchersConsumer, BookmarksDeleted>("WorkflowManagementEvents");
             
             builder.Services.AddBookmarkProvider<FileCreatedBookmarkProvider>()
-                .AddAutoMapperProfile<FileSystemEventProfile>()
                 .AddSingleton<FileSystemWatchersStarter>()
                 .AddHostedService<StartFileSystemWatchers>();
 

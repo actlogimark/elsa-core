@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 
-using AutoMapper;
 using Elsa.Indexing.Extensions;
 using Elsa.Indexing.Models;
 using Elsa.Models;
@@ -17,7 +16,7 @@ namespace Elsa.Indexing.Services
     {
         private readonly string _indexName;
 
-        public WorkflowInstanceSearch(ElasticsearchContext elasticsearchContext, IMapper mapper, IOptions<ElsaElasticsearchOptions> options) : base(elasticsearchContext, mapper)
+        public WorkflowInstanceSearch(ElasticsearchContext elasticsearchContext, IOptions<ElsaElasticsearchOptions> options) : base(elasticsearchContext)
         {
             _indexName = options.Value.WorkflowInstanceIndexName;
         }

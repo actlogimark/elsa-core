@@ -8,7 +8,7 @@ using Elsa.WorkflowSettings.Models;
 using Elsa.WorkflowSettings.Persistence.YesSql.Documents;
 using Elsa.WorkflowSettings.Persistence.YesSql.Data;
 using Elsa.WorkflowSettings.Persistence.YesSql.Indexes;
-using AutoMapper;
+using IsomerAce;
 using Microsoft.Extensions.Logging;
 using YesSql;
 using IIdGenerator = Elsa.Services.IIdGenerator;
@@ -17,7 +17,18 @@ namespace Elsa.WorkflowSettings.Persistence.YesSql.Stores
 {
     public class YesSqlWorkflowSettingsStore : YesSqlStore<WorkflowSetting, WorkflowSettingDocument>, IWorkflowSettingsStore
     {
-        public YesSqlWorkflowSettingsStore(ISessionProvider sessionProvider, IIdGenerator idGenerator, IMapper mapper, ILogger<YesSqlWorkflowSettingsStore> logger) : base(sessionProvider, idGenerator, mapper, logger, CollectionNames.WorkflowSettings)
+        // The id of a workflow setting is a member of its own in the document: the id of a document is YesSql's number.
+        static YesSqlWorkflowSettingsStore()
+        {
+            Mapper<WorkflowSetting, WorkflowSettingDocument>.Configure(map => map
+                .Ignore(document => document.Id)
+                .Set(document => document.SettingId, setting => setting.Id));
+
+            Mapper<WorkflowSettingDocument, WorkflowSetting>.Configure(map => map
+                .Set(setting => setting.Id, document => document.SettingId));
+        }
+
+        public YesSqlWorkflowSettingsStore(ISessionProvider sessionProvider, IIdGenerator idGenerator, ILogger<YesSqlWorkflowSettingsStore> logger) : base(sessionProvider, idGenerator, logger, CollectionNames.WorkflowSettings)
         {
         }
 

@@ -29,7 +29,6 @@ namespace Elsa.Samples.Persistence.EntityFramework
                     })
                     .AddConsoleActivities()
                     .AddWorkflow<HelloWorld>())
-                .AddAutoMapperProfiles<Program>()
                 .BuildServiceProvider();
             
             // Run startup actions (not needed when registering Elsa with a Host).

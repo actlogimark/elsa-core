@@ -19,6 +19,7 @@
     </PropertyGroup>
 
     <ItemGroup>
+      <PackageReference Include="IsomerAce" Version="0.2.10" />
       <PackageReference Include="System.ComponentModel.Annotations" Version="5.0.0" />
     </ItemGroup>
 

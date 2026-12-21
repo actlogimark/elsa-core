@@ -4,7 +4,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Asp.Versioning;
-using AutoMapper;
+using Elsa.Server.Api.Mapping;
 using Elsa.Models;
 using Elsa.Providers.Workflows;
 using Elsa.Server.Api.Helpers;
@@ -24,13 +24,11 @@ namespace Elsa.Server.Api.Endpoints.WorkflowRegistry
     {
         private readonly IEnumerable<IWorkflowProvider> _workflowProviders;
         private readonly ITenantAccessor _tenantAccessor;
-        private readonly IMapper _mapper;
 
-        public ListByProvider(IEnumerable<IWorkflowProvider> workflowProviders, ITenantAccessor tenantAccessor, IMapper mapper, IServiceProvider serviceProvider)
+        public ListByProvider(IEnumerable<IWorkflowProvider> workflowProviders, ITenantAccessor tenantAccessor, IServiceProvider serviceProvider)
         {
             _workflowProviders = workflowProviders;
             _tenantAccessor = tenantAccessor;
-            _mapper = mapper;
         }
 
         [HttpGet]
@@ -53,7 +51,7 @@ namespace Elsa.Server.Api.Endpoints.WorkflowRegistry
             var skip = page * pageSize;
             var workflowBlueprints = await workflowProvider.ListAsync(version.Value, skip, pageSize, tenantId, cancellationToken).ToListAsync(cancellationToken);
             var totalCount = await workflowProvider.CountAsync(version.Value, tenantId, cancellationToken);
-            var mappedItems = _mapper.Map<IEnumerable<WorkflowBlueprintSummaryModel>>(workflowBlueprints).ToList();
+            var mappedItems = ModelMapping.ToSummaries(workflowBlueprints);
 
             var model = new PagedList<WorkflowBlueprintSummaryModel>(mappedItems, page, pageSize, totalCount);
             return Ok(model).ConfigureForWorkflowDefinition();

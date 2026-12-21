@@ -12,7 +12,6 @@ using Elsa.Design;
 using Elsa.Expressions;
 using Elsa.Handlers;
 using Elsa.HostedServices;
-using Elsa.Mapping;
 using Elsa.Metadata;
 using Elsa.Options;
 using Elsa.Persistence;
@@ -61,7 +60,6 @@ namespace Microsoft.Extensions.DependencyInjection
         {
             var optionsBuilder = new ElsaOptionsBuilder(services);
             configure?.Invoke(optionsBuilder);
-            optionsBuilder.AddAutoMapper();
 
             var options = optionsBuilder.ElsaOptions;
 
@@ -272,13 +270,8 @@ namespace Microsoft.Extensions.DependencyInjection
                 .AddCompetingConsumer<ExecuteWorkflowDefinitionRequestConsumer, ExecuteWorkflowDefinitionRequest>("ExecuteWorkflow")
                 .AddCompetingConsumer<ExecuteWorkflowInstanceRequestConsumer, ExecuteWorkflowInstanceRequest>("ExecuteWorkflow");
 
-            // AutoMapper.
-            services
-                .AddAutoMapperProfile<NodaTimeProfile>()
-                .AddAutoMapperProfile<CloningProfile>()
-                .AddAutoMapperProfile<ExceptionProfile>()
-                .AddTransient<ExceptionConverter>()
-                .AddSingleton<ICloner, AutoMapperCloner>();
+            // Cloning.
+            services.AddSingleton<ICloner, IsomerAceCloner>();
 
             // Caching.
             services

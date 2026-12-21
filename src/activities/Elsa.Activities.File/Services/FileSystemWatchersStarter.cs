@@ -4,7 +4,6 @@ using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using AutoMapper;
 using Elsa.Activities.File.Bookmarks;
 using Elsa.Activities.File.Models;
 using Elsa.Models;
@@ -18,7 +17,6 @@ namespace Elsa.Activities.File.Services
     public class FileSystemWatchersStarter
     {
         private readonly ILogger<FileSystemWatchersStarter> _logger;
-        private readonly IMapper _mapper;
         private readonly IServiceScopeFactory _scopeFactory;
         private readonly SemaphoreSlim _semaphore = new(1);
         private readonly ICollection<FileSystemWatcher> _watchers;
@@ -26,12 +24,10 @@ namespace Elsa.Activities.File.Services
 
         public FileSystemWatchersStarter(
             ILogger<FileSystemWatchersStarter> logger,
-            IMapper mapper,
             IServiceScopeFactory scopeFactory,
             IBookmarkSerializer bookmarkSerializer)
         {
             _logger = logger;
-            _mapper = mapper;
             _scopeFactory = scopeFactory;
             _bookmarkSerializer = bookmarkSerializer;
             _watchers = new List<FileSystemWatcher>();
@@ -176,7 +172,7 @@ namespace Elsa.Activities.File.Services
             var path = watcher.Path;
             var pattern = watcher.Filter;
 
-            var model = _mapper.Map<FileSystemEvent>(e);
+            var model = FileSystemEventMapping.ToEvent(e);
             var bookmark = new FileSystemEventBookmark(path, pattern, changeTypes, notifyFilter);
             var launchContext = new WorkflowsQuery(nameof(WatchDirectory), bookmark);
 

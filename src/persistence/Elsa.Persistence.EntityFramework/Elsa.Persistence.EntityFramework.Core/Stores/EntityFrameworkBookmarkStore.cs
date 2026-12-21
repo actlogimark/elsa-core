@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Linq.Expressions;
-using AutoMapper;
 using Elsa.Models;
 using Elsa.Persistence.EntityFramework.Core.Services;
 using Elsa.Persistence.Specifications;
@@ -10,7 +9,7 @@ namespace Elsa.Persistence.EntityFramework.Core.Stores
 {
     public class EntityFrameworkBookmarkStore : ElsaContextEntityFrameworkStore<Bookmark>, IBookmarkStore
     {
-        public EntityFrameworkBookmarkStore(IElsaContextFactory dbContextFactory, IMapper mapper, ILogger<EntityFrameworkBookmarkStore> logger) : base(dbContextFactory, mapper, logger)
+        public EntityFrameworkBookmarkStore(IElsaContextFactory dbContextFactory, ILogger<EntityFrameworkBookmarkStore> logger) : base(dbContextFactory, logger)
         {
         }
 

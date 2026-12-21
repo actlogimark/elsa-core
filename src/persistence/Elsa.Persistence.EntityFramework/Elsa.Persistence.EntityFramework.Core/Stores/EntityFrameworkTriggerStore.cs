@@ -1,6 +1,5 @@
 using System;
 using System.Linq.Expressions;
-using AutoMapper;
 using Elsa.Models;
 using Elsa.Persistence.EntityFramework.Core.Services;
 using Elsa.Persistence.Specifications;
@@ -10,7 +9,7 @@ namespace Elsa.Persistence.EntityFramework.Core.Stores;
 
 public class EntityFrameworkTriggerStore : ElsaContextEntityFrameworkStore<Trigger>, ITriggerStore
 {
-    public EntityFrameworkTriggerStore(IElsaContextFactory dbContextFactory, IMapper mapper, ILogger<EntityFrameworkTriggerStore> logger) : base(dbContextFactory, mapper, logger)
+    public EntityFrameworkTriggerStore(IElsaContextFactory dbContextFactory, ILogger<EntityFrameworkTriggerStore> logger) : base(dbContextFactory, logger)
     {
     }
 

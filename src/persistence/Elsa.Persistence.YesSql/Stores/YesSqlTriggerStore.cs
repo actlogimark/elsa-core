@@ -1,6 +1,5 @@
 using System.Threading;
 using System.Threading.Tasks;
-using AutoMapper;
 using Elsa.Models;
 using Elsa.Persistence.Specifications;
 using Elsa.Persistence.Specifications.Triggers;
@@ -17,7 +16,7 @@ namespace Elsa.Persistence.YesSql.Stores;
 
 public class YesSqlTriggerStore : YesSqlStore<Trigger, TriggerDocument>, ITriggerStore
 {
-    public YesSqlTriggerStore(ISessionProvider sessionProvider, IIdGenerator idGenerator, IMapper mapper, ILogger<YesSqlTriggerStore> logger) : base(sessionProvider, idGenerator, mapper, logger, CollectionNames.Triggers)
+    public YesSqlTriggerStore(ISessionProvider sessionProvider, IIdGenerator idGenerator, ILogger<YesSqlTriggerStore> logger) : base(sessionProvider, idGenerator, logger, CollectionNames.Triggers)
     {
     }
 

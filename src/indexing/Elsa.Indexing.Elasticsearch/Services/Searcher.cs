@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 
-using AutoMapper;
-
 using Elsa.Indexing.Models;
+
+using IsomerAce;
 
 using Nest;
 
@@ -15,12 +15,12 @@ namespace Elsa.Indexing.Services
     public abstract class Searcher<TEntity> where TEntity : class, IElasticEntity
     {
         protected readonly ElasticsearchContext elasticsearchContext;
-        protected readonly IMapper mapper;
 
-        protected Searcher(ElasticsearchContext elasticsearchContext, IMapper mapper)
+        static Searcher() => IndexMapping.EnsureConfigured();
+
+        protected Searcher(ElasticsearchContext elasticsearchContext)
         {
             this.elasticsearchContext = elasticsearchContext;
-            this.mapper = mapper;
         }
 
         protected IElasticClient Client => elasticsearchContext.Client;
@@ -50,7 +50,7 @@ namespace Elsa.Indexing.Services
                 )
              );
 
-            return mapper.Map<List<TModel>>(result.Documents);
+            return result.Documents == null ? new List<TModel>() : Mapper<TModel>.MapAll(result.Documents);
         }
 
         protected List<Func<QueryContainerDescriptor<TEntity>, QueryContainer>> GetEmptyQuery() => new List<Func<QueryContainerDescriptor<TEntity>, QueryContainer>>();

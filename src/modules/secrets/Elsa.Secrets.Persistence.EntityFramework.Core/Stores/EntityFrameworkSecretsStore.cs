@@ -1,6 +1,5 @@
 using System;
 using System.Linq.Expressions;
-using AutoMapper;
 using Elsa.Persistence.EntityFramework.Core.Stores;
 using Elsa.Persistence.Specifications;
 using Elsa.Secrets.Models;
@@ -15,7 +14,7 @@ namespace Elsa.Secrets.Persistence.EntityFramework.Core.Stores
     {
         private readonly IContentSerializer _contentSerializer;
 
-        public EntityFrameworkSecretsStore(ISecretsContextFactory dbContextFactory, IMapper mapper, IContentSerializer contentSerializer, ILogger<EntityFrameworkSecretsStore> logger) : base(dbContextFactory, mapper, logger) => _contentSerializer = contentSerializer;
+        public EntityFrameworkSecretsStore(ISecretsContextFactory dbContextFactory, IContentSerializer contentSerializer, ILogger<EntityFrameworkSecretsStore> logger) : base(dbContextFactory, logger) => _contentSerializer = contentSerializer;
 
         protected override Expression<Func<Secret, bool>> MapSpecification(ISpecification<Secret> specification) => AutoMapSpecification(specification);
 

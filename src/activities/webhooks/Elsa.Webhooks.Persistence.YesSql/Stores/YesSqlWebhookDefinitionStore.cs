@@ -8,7 +8,7 @@ using Elsa.Persistence.YesSql;
 using Elsa.Persistence.YesSql.Services;
 using Elsa.Persistence.YesSql.Stores;
 using Elsa.Webhooks.Models;
-using AutoMapper;
+using IsomerAce;
 using Microsoft.Extensions.Logging;
 using YesSql;
 using IIdGenerator = Elsa.Services.IIdGenerator;
@@ -17,7 +17,18 @@ namespace Elsa.Webhooks.Persistence.YesSql.Stores
 {
     public class YesSqlWebhookDefinitionStore : YesSqlStore<WebhookDefinition, WebhookDefinitionDocument>, IWebhookDefinitionStore
     {
-        public YesSqlWebhookDefinitionStore(ISessionProvider sessionProvider, IIdGenerator idGenerator, IMapper mapper, ILogger<YesSqlWebhookDefinitionStore> logger) : base(sessionProvider, idGenerator, mapper, logger, CollectionNames.WebhookDefinitions)
+        // The id of a webhook definition is a member of its own in the document: the id of a document is YesSql's number.
+        static YesSqlWebhookDefinitionStore()
+        {
+            Mapper<WebhookDefinition, WebhookDefinitionDocument>.Configure(map => map
+                .Ignore(document => document.Id)
+                .Set(document => document.DefinitionId, definition => definition.Id));
+
+            Mapper<WebhookDefinitionDocument, WebhookDefinition>.Configure(map => map
+                .Set(definition => definition.Id, document => document.DefinitionId));
+        }
+
+        public YesSqlWebhookDefinitionStore(ISessionProvider sessionProvider, IIdGenerator idGenerator, ILogger<YesSqlWebhookDefinitionStore> logger) : base(sessionProvider, idGenerator, logger, CollectionNames.WebhookDefinitions)
         {
         }
 

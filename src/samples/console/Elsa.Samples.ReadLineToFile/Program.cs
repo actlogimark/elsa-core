@@ -17,7 +17,6 @@ namespace Elsa.Samples.ReadLineToFile
                 .AddElsa(configure => configure
                     .AddConsoleActivities()
                     .AddFileActivities())
-                .AddAutoMapperProfiles<Program>()
                 .BuildServiceProvider();
 
             // Run startup actions (not needed when registering Elsa with a Host).

@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Linq.Expressions;
-using AutoMapper;
 using Elsa.Models;
 using Elsa.Persistence.EntityFramework.Core.Services;
 using Elsa.Persistence.Specifications;
@@ -14,7 +13,7 @@ namespace Elsa.Persistence.EntityFramework.Core.Stores
     {
         private readonly IContentSerializer _contentSerializer;
 
-        public EntityFrameworkWorkflowDefinitionStore(IElsaContextFactory dbContextFactory, IMapper mapper, IContentSerializer contentSerializer, ILogger<EntityFrameworkWorkflowDefinitionStore> logger) : base(dbContextFactory, mapper, logger)
+        public EntityFrameworkWorkflowDefinitionStore(IElsaContextFactory dbContextFactory, IContentSerializer contentSerializer, ILogger<EntityFrameworkWorkflowDefinitionStore> logger) : base(dbContextFactory, logger)
         {
             _contentSerializer = contentSerializer;
         }

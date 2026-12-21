@@ -4,7 +4,6 @@ using Elsa.Persistence.YesSql;
 using Elsa.Persistence.YesSql.Data;
 using Elsa.Runtime;
 using Elsa.WorkflowSettings.Persistence.YesSql.Indexes;
-using Elsa.WorkflowSettings.Persistence.YesSql.Mapping;
 using Elsa.WorkflowSettings.Persistence.YesSql.Services;
 using Elsa.WorkflowSettings.Persistence.YesSql.Stores;
 using Microsoft.Extensions.DependencyInjection;
@@ -26,7 +25,6 @@ namespace Elsa.WorkflowSettings.Persistence.YesSql.Extensions
                 .AddSingleton(sp => CreateStore(sp, configure))
                 .AddStartupTask<DatabaseInitializer>()
                 .AddDataMigration<Migrations>()
-                .AddAutoMapperProfile<AutoMapperProfile>()
                 .AddIndexProvider<WorkflowSettingsIndexProvider>();
 
             workflowSettingsOptions.UseWorkflowSettingsStore(sp => sp.GetRequiredService<YesSqlWorkflowSettingsStore>());

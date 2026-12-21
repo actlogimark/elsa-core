@@ -24,12 +24,6 @@ namespace Elsa.Options
             ElsaOptions = new ElsaOptions();
             Services = services;
 
-            AddAutoMapper = () =>
-            {
-                // The profiles are added to AddWorkflowsCore so that they are not forgotten in case the AddAutoMapper function(option) is overridden.
-                services.AddAutoMapper(Enumerable.Empty<Assembly>(), ServiceLifetime.Singleton);
-            };
-
             services.AddSingleton<InMemNetwork>();
             services.AddSingleton<InMemorySubscriberStore>();
             services.AddSingleton<InMemDataStore>();
@@ -42,7 +36,6 @@ namespace Elsa.Options
         public ElsaOptions ElsaOptions { get; }
         public IServiceCollection Services { get; }
         public DistributedLockingOptionsBuilder DistributedLockingOptionsBuilder { get; }
-        internal Action AddAutoMapper { get; private set; }
         internal bool WithCoreActivities { get; set; } = true;
 
         public ElsaOptionsBuilder NoCoreActivities()
@@ -206,12 +199,6 @@ namespace Elsa.Options
         public ElsaOptionsBuilder UseTriggerStore(Func<IServiceProvider, ITriggerStore> factory)
         {
             ElsaOptions.TriggerStoreFactory = factory;
-            return this;
-        }
-
-        public ElsaOptionsBuilder UseAutoMapper(Action addAutoMapper)
-        {
-            AddAutoMapper = addAutoMapper;
             return this;
         }
 

@@ -1,6 +1,5 @@
 using System.Threading;
 using System.Threading.Tasks;
-using AutoMapper;
 using Elsa.Models;
 using Elsa.Persistence.Specifications;
 using Elsa.Persistence.Specifications.WorkflowInstances;
@@ -20,7 +19,7 @@ namespace Elsa.Persistence.YesSql.Stores
     {
         private readonly IClock _clock;
 
-        public YesSqlWorkflowInstanceStore(ISessionProvider sessionProvider, IIdGenerator idGenerator, IMapper mapper, IClock clock, ILogger<YesSqlWorkflowInstanceStore> logger) : base(sessionProvider, idGenerator, mapper, logger,
+        public YesSqlWorkflowInstanceStore(ISessionProvider sessionProvider, IIdGenerator idGenerator, IClock clock, ILogger<YesSqlWorkflowInstanceStore> logger) : base(sessionProvider, idGenerator, logger,
             CollectionNames.WorkflowInstances)
         {
             _clock = clock;

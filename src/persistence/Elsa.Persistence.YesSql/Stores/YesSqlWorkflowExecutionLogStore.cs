@@ -1,6 +1,5 @@
 using System.Threading;
 using System.Threading.Tasks;
-using AutoMapper;
 using Elsa.Models;
 using Elsa.Persistence.Specifications;
 using Elsa.Persistence.YesSql.Data;
@@ -15,7 +14,7 @@ namespace Elsa.Persistence.YesSql.Stores
 {
     public class YesSqlWorkflowExecutionLogStore : YesSqlStore<WorkflowExecutionLogRecord, WorkflowExecutionLogRecordDocument>, IWorkflowExecutionLogStore
     {
-        public YesSqlWorkflowExecutionLogStore(ISessionProvider sessionProvider, IIdGenerator idGenerator, IMapper mapper, ILogger<YesSqlWorkflowExecutionLogStore> logger) : base(sessionProvider, idGenerator, mapper, logger, CollectionNames.WorkflowExecutionLog)
+        public YesSqlWorkflowExecutionLogStore(ISessionProvider sessionProvider, IIdGenerator idGenerator, ILogger<YesSqlWorkflowExecutionLogStore> logger) : base(sessionProvider, idGenerator, logger, CollectionNames.WorkflowExecutionLog)
         {
         }
 

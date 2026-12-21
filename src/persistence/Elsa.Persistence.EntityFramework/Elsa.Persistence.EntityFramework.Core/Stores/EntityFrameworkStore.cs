@@ -7,7 +7,6 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Threading;
 using System.Threading.Tasks;
-using AutoMapper;
 #if !NET7_0_OR_GREATER
 using EFCore.BulkExtensions;
 #endif
@@ -28,13 +27,11 @@ namespace Elsa.Persistence.EntityFramework.Core.Stores
 #endif
     T, TContext> : IStore<T> where T : class, IEntity where TContext:DbContext
     {
-        private readonly IMapper _mapper;
         private readonly ILogger _logger;
         private readonly SemaphoreSlim _semaphore = new(1);
 
-        protected EntityFrameworkStore(IContextFactory<TContext> dbContextFactory, IMapper mapper, ILogger logger)
+        protected EntityFrameworkStore(IContextFactory<TContext> dbContextFactory, ILogger logger)
         {
-            _mapper = mapper;
             _logger = logger;
             DbContextFactory = dbContextFactory;
         }
@@ -62,8 +59,8 @@ namespace Elsa.Persistence.EntityFramework.Core.Stores
                         // Can't use the approach on the next line because we explicitly ignore certain properties (in order for them to be stored in the Data shadow property).
                         // dbContext.Entry(existingEntity).CurrentValues.SetValues(entity);
 
-                        // Therefore using AutoMapper to copy properties instead.
-                        existingEntity = _mapper.Map(entity, existingEntity);
+                        // Therefore copying the properties instead.
+                        existingEntity = EntityCopy.Onto(entity, existingEntity);
                     }
 
                     OnSaving(dbContext, existingEntity);

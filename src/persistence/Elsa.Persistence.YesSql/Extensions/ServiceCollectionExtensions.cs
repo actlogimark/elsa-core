@@ -3,7 +3,6 @@ using System.Data;
 using Elsa.Options;
 using Elsa.Persistence.YesSql.Data;
 using Elsa.Persistence.YesSql.Indexes;
-using Elsa.Persistence.YesSql.Mapping;
 using Elsa.Persistence.YesSql.Services;
 using Elsa.Persistence.YesSql.Stores;
 using Elsa.Runtime;
@@ -34,7 +33,6 @@ namespace Elsa.Persistence.YesSql
                 .AddStartupTask<DatabaseInitializer>()
                 .AddStartupTask<RunMigrations>()
                 .AddDataMigration<Migrations>()
-                .AddAutoMapperProfile<AutoMapperProfile>()
                 .AddIndexProvider<WorkflowDefinitionIndexProvider>()
                 .AddIndexProvider<WorkflowInstanceIndexProvider>()
                 .AddIndexProvider<WorkflowExecutionLogRecordIndexProvider>()
